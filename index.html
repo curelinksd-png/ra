@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مراكز خدمة رعاية بلس للخصومات الطبية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2d9f7e;
+            --primary-dark: #248567;
+            --secondary: #5fb894;
+            --accent: #3aaa8f;
+            --bg-light: #ffffff;
+            --bg-dark: #1a1d29;
+            --text-light: #2d3436;
+            --text-dark: #dfe6e9;
+            --card-light: #ffffff;
+            --card-dark: #2d3436;
+            --shadow: rgba(45, 159, 126, 0.08);
+            --green-light: #f5faf8;
+            --green-gradient-start: #2d9f7e;
+            --green-gradient-end: #5fb894;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-box: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #ffffff 0%, #f5faf8 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        body.dark {
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #0f1419 100%);
+            color: var(--text-dark);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease;
+            background: var(--card-light);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px var(--shadow);
+        }
+
+        .dark header {
+            background: var(--card-dark);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .logo-icon {
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 5px 15px rgba(0, 168, 150, 0.3));
+        }
+
+        h1 {
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--green-gradient-start) 0%, var(--green-gradient-end) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .dark .subtitle {
+            color: var(--secondary);
+        }
+
+        .intro-text {
+            margin-top: 30px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .intro-text p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .dark .intro-text p {
+            color: var(--text-dark);
+        }
+
+        .intro-features {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .intro-features span {
+            background: linear-gradient(135deg, var(--green-gradient-start) 0%, var(--green-gradient-end) 100%);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            box-shadow: 0 5px 20px rgba(45, 159, 126, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .intro-features span:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(45, 159, 126, 0.3);
+        }
+
+        .learn-more-btn {
+            background: linear-gradient(135deg, var(--green-gradient-start) 0%, var(--green-gradient-end) 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            box-shadow: 0 10px 30px rgba(45, 159, 126, 0.25);
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .learn-more-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(45, 159, 126, 0.35);
+        }
+
+        .map-section {
+            background: var(--card-light);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 60px var(--shadow);
+            margin-bottom: 30px;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .dark .map-section {
+            background: var(--card-dark);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .map-title {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: var(--primary);
+        }
+
+        .dark .map-title {
+            color: var(--accent);
+        }
+
+        .map-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .region-card {
+            background: linear-gradient(135deg, var(--green-gradient-start) 0%, var(--green-gradient-end) 100%);
+            border-radius: 20px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(45, 159, 126, 0.18);
+        }
+
+        .region-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+            transform: scale(0);
+            transition: transform 0.6s ease;
+        }
+
+        .region-card:hover::before {
+            transform: scale(1);
+        }
+
+        .region-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(45, 159, 126, 0.3);
+        }
+
+        .region-card.active {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            box-shadow: 0 20px 50px rgba(45, 159, 126, 0.35);
+        }
+
+        .region-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+            text-align: center;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+        }
+
+        .region-name {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: white;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .region-count {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.9);
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .details-section {
+            display: none;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .details-section.show {
+            display: block;
+        }
+
+        .details-header {
+            background: linear-gradient(135deg, var(--green-gradient-start) 0%, var(--green-gradient-end) 100%);
+            color: white;
+            padding: 25px 35px;
+            border-radius: 20px 20px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .details-header h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .close-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .close-btn:hover {
+            background: white;
+            color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .facilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            padding: 35px;
+            background: var(--card-light);
+            border-radius: 0 0 20px 20px;
+        }
+
+        .dark .facilities-grid {
+            background: var(--card-dark);
+        }
+
+        .facility-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            padding: 25px;
+            border-right: 5px solid var(--primary);
+            transition: all 0.3s ease;
+            animation: slideIn 0.4s ease;
+        }
+
+        .dark .facility-card {
+            background: linear-gradient(135deg, #2d3142 0%, #1f2230 100%);
+            border-right-color: var(--accent);
+        }
+
+        .facility-card:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 10px 30px rgba(45, 159, 126, 0.18);
+        }
+
+        .facility-type {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .facility-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+
+        .dark .facility-name {
+            color: var(--text-dark);
+        }
+
+        .facility-location {
+            color: #6c757d;
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dark .facility-location {
+            color: #a0a4b8;
+        }
+
+        .facility-discount {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8787 100%);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin: 12px 0;
+            text-align: center;
+        }
+
+        .facility-services {
+            list-style: none;
+            margin-top: 12px;
+        }
+
+        .facility-services li {
+            padding: 6px 0;
+            color: #495057;
+            font-size: 0.95rem;
+            padding-right: 20px;
+            position: relative;
+        }
+
+        .dark .facility-services li {
+            color: #b8bcc8;
+        }
+
+        .facility-services li::before {
+            content: '✓';
+            position: absolute;
+            right: 0;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .registration-section {
+            background: var(--card-light);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 60px var(--shadow);
+            margin-bottom: 30px;
+            animation: fadeInUp 0.8s ease 0.35s both;
+        }
+
+        .dark .registration-section {
+            background: var(--card-dark);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .registration-section h3 {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 30px;
+        }
+
+        .dark .registration-section h3 {
+            color: var(--accent);
+        }
+
+        .registration-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .registration-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 20px;
+            padding: 30px;
+            border-top: 5px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .dark .registration-card {
+            background: linear-gradient(135deg, #2d3142 0%, #1f2230 100%);
+            border-top-color: var(--accent);
+        }
+
+        .registration-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 168, 150, 0.2);
+        }
+
+        .registration-card .card-icon {
+            font-size: 3rem;
+            text-align: center;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .registration-card h4 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .dark .registration-card h4 {
+            color: var(--accent);
+        }
+
+        .registration-card p {
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .dark .registration-card p {
+            color: var(--text-dark);
+        }
+
+        .price-tag {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8787 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin: 20px 0;
+        }
+
+        .price-tag .old-price {
+            text-decoration: line-through;
+            opacity: 0.8;
+            font-size: 1rem;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .registration-btn {
+            display: block;
+            background: linear-gradient(135deg, var(--green-gradient-start) 0%, var(--green-gradient-end) 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(45, 159, 126, 0.25);
+        }
+
+        .registration-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(45, 159, 126, 0.35);
+        }
+
+        .features-list {
+            list-style: none;
+            margin: 20px 0;
+            text-align: right;
+        }
+
+        .features-list li {
+            padding: 8px 0;
+            color: var(--text-light);
+            font-weight: 600;
+            position: relative;
+            padding-right: 25px;
+        }
+
+        .dark .features-list li {
+            color: var(--text-dark);
+        }
+
+        .features-list li::before {
+            content: '✓';
+            position: absolute;
+            right: 0;
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, var(--green-gradient-start) 0%, var(--green-gradient-end) 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(45, 159, 126, 0.22);
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .contact-section h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .contact-btn {
+            background: white;
+            color: var(--primary);
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .company-section {
+            background: var(--card-light);
+            border-radius: 30px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 60px var(--shadow);
+            margin-top: 30px;
+            text-align: center;
+            animation: fadeInUp 0.8s ease 0.5s both;
+        }
+
+        .dark .company-section {
+            background: var(--card-dark);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .company-logo {
+            max-width: 350px;
+            width: 100%;
+            height: auto;
+            margin: 0 auto 30px;
+            display: block;
+            filter: drop-shadow(0 5px 15px rgba(45, 159, 126, 0.15));
+        }
+
+        .company-info {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .company-info h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .dark .company-info h3 {
+            color: var(--secondary);
+        }
+
+        .company-info p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .dark .company-info p {
+            color: var(--text-dark);
+        }
+
+        .company-website {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--green-gradient-start) 0%, var(--green-gradient-end) 100%);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin: 20px 10px;
+            box-shadow: 0 5px 20px rgba(45, 159, 126, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .company-website:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(45, 159, 126, 0.35);
+        }
+
+        .products-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .product-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--primary);
+        }
+
+        .dark .product-card {
+            background: linear-gradient(135deg, #2d3142 0%, #1f2230 100%);
+            border-top-color: var(--secondary);
+        }
+
+        .dark .product-card[style*="rgba(45, 159, 126"] {
+            background: linear-gradient(135deg, rgba(45, 159, 126, 0.15) 0%, rgba(95, 184, 148, 0.15) 100%) !important;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(45, 159, 126, 0.2);
+        }
+
+        .product-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--green-gradient-start) 0%, var(--green-gradient-end) 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            box-shadow: 0 5px 20px rgba(45, 159, 126, 0.2);
+        }
+
+        .product-card h4 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .dark .product-card h4 {
+            color: var(--secondary);
+        }
+
+        .product-card p {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .dark .product-card p {
+            color: var(--text-dark);
+        }
+
+        .divider {
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent 0%, var(--primary) 50%, transparent 100%);
+            margin: 30px 0;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: var(--card-light);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 20px var(--shadow);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .dark .theme-toggle {
+            background: var(--card-dark);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1) rotate(15deg);
+        }
+
+        .card-showcase {
+            background: var(--card-light);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 60px var(--shadow);
+            margin-bottom: 30px;
+            text-align: center;
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+
+        .dark .card-showcase {
+            background: var(--card-dark);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .card-showcase h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 25px;
+        }
+
+        .dark .card-showcase h3 {
+            color: var(--accent);
+        }
+
+        .card-image-container {
+            max-width: 600px;
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .card-image-container:hover {
+            transform: scale(1.02);
+        }
+
+        .card-image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .card-benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .benefit-item {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            font-weight: 600;
+            box-shadow: 0 5px 20px rgba(0, 168, 150, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .benefit-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 168, 150, 0.3);
+        }
+
+        .benefit-item .icon {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .benefit-item.clickable {
+            cursor: pointer;
+        }
+
+        .benefit-item.clickable:hover {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary-dark) 100%);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: var(--card-light);
+            border-radius: 30px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.4s ease;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+        }
+
+        .dark .modal-content {
+            background: var(--card-dark);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            padding: 30px 40px;
+            border-radius: 30px 30px 0 0;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .modal-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .modal-close {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+        }
+
+        .modal-close:hover {
+            background: white;
+            color: var(--primary);
+            transform: rotate(90deg) scale(1.1);
+        }
+
+        .modal-body {
+            padding: 40px;
+        }
+
+        .modal-section {
+            margin-bottom: 35px;
+        }
+
+        .modal-section h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dark .modal-section h3 {
+            color: var(--accent);
+        }
+
+        .modal-section p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-light);
+            margin-bottom: 12px;
+        }
+
+        .dark .modal-section p {
+            color: var(--text-dark);
+        }
+
+        .services-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .service-item {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 15px 20px;
+            border-radius: 12px;
+            border-right: 4px solid var(--accent);
+            font-weight: 600;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .dark .service-item {
+            background: linear-gradient(135deg, #2d3142 0%, #1f2230 100%);
+            color: var(--text-dark);
+        }
+
+        .service-item:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 5px 20px rgba(0, 168, 150, 0.2);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .value-item {
+            background: linear-gradient(135deg, var(--green-gradient-start) 0%, var(--green-gradient-end) 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 20px rgba(45, 159, 126, 0.18);
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(45, 159, 126, 0.06) 0%, rgba(95, 184, 148, 0.06) 100%);
+            border: 2px solid var(--secondary);
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+
+        .dark .highlight-box {
+            background: linear-gradient(135deg, rgba(45, 159, 126, 0.12) 0%, rgba(95, 184, 148, 0.12) 100%);
+        }
+
+        .highlight-box h4 {
+            color: var(--primary);
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .dark .highlight-box h4 {
+            color: var(--accent);
+        }
+
+        .future-plans {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .plan-item {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 12px;
+            border-right: 4px solid var(--secondary);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .dark .plan-item {
+            background: #2d3142;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .map-section, .contact-section, .registration-section, .company-section {
+                padding: 25px;
+                border-radius: 20px;
+            }
+
+            header {
+                padding: 25px;
+                border-radius: 20px;
+            }
+
+            .registration-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .intro-features {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .intro-features span {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+
+            .intro-text p {
+                font-size: 1.05rem;
+            }
+
+            .map-container {
+                grid-template-columns: 1fr;
+            }
+
+            .facilities-grid {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+
+            .details-header {
+                padding: 20px;
+            }
+
+            .details-header h2 {
+                font-size: 1.4rem;
+            }
+
+            .logo-icon {
+                width: 60px;
+                height: 60px;
+            }
+
+            .modal-body {
+                padding: 25px;
+            }
+
+            .modal-header {
+                padding: 20px 25px;
+            }
+
+            .modal-header h2 {
+                font-size: 1.5rem;
+            }
+
+            .modal-section h3 {
+                font-size: 1.3rem;
+            }
+
+            .services-list {
+                grid-template-columns: 1fr;
+            }
+
+            .values-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .company-logo {
+                max-width: 250px;
+            }
+
+            .products-section {
+                grid-template-columns: 1fr;
+            }
+
+            .company-info h3 {
+                font-size: 1.4rem;
+            }
+
+            .company-info p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="تبديل الوضع">🌙</button>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <img src="https://pfst.cf2.poecdn.net/base/image/159d317cf4f9e5c630ca28851a4d1b6613002263974a0ba7409d602e21896ddf?w=1024&h=1024" alt="شعار رعاية بلس">
+                </div>
+                <div>
+                    <h1>رعاية بلس</h1>
+                    <p class="subtitle">شبكة الخصومات الطبية</p>
+                </div>
+            </div>
+            <div class="intro-text">
+                <p>بطاقة رعاية بلس - مبادرة صحية ذكية لتخفيف الأعباء العلاجية عن الأسر السودانية</p>
+                <div class="intro-features">
+                    <span>💳 بطاقة إلكترونية</span>
+                    <span>🏥 20+ مركز طبي</span>
+                    <span>💰 خصومات من 5% إلى 40%</span>
+                    <span>📞 دعم فني 24/7</span>
+                </div>
+                <button class="learn-more-btn" onclick="openCardInfoModal()">
+                    📖 اعرف المزيد عن البطاقة
+                </button>
+            </div>
+        </header>
+
+        <!-- Modal تعريف البطاقة -->
+        <div id="cardInfoModal" class="modal" onclick="closeModalOnBackdrop(event, 'cardInfoModal')">
+            <div class="modal-content" onclick="event.stopPropagation()">
+                <div class="modal-header">
+                    <h2>💳 ما هي بطاقة رعاية بلس؟</h2>
+                    <button class="modal-close" onclick="closeCardInfoModal()" aria-label="إغلاق">✕</button>
+                </div>
+                <div class="modal-body">
+                    <div class="modal-section">
+                        <p style="font-size: 1.2rem; font-weight: 600; color: var(--secondary);">
+                            بطاقة رعاية بلس هي مبادرة صحية ذكية من شركة كيور لينك Cure Link،
+                            هدفها تخفيف الأعباء العلاجية عن الأسر السودانية من خلال نظام خصومات طبية شامل يغطي كل الخدمات الصحية الأساسية.
+                        </p>
+                    </div>
+
+                    <div class="modal-section">
+                        <h3>💡 الفكرة الأساسية</h3>
+                        <p>
+                            نحن بنؤمن إن <strong>"الصحة ما لازم تكون عبء مالي"</strong>، ومن هنا جاءت فكرة رعاية بلس لتكون حل عملي وفعّال يخلي الخدمات الطبية في متناول الجميع، سواء كنت مريض، أو   ب أسرة، أو صاحب عمل بتبحث عن رعاية لموظفيك.
+                        </p>
+                    </div>
+
+                    <div class="modal-section">
+                        <h3>🎯 خدمات البطاقة</h3>
+                        <p>بطاقة رعاية بلس بتمنح حاملها خصومات حقيقية من <strong>5% إلى 40%</strong> في:</p>
+                        <div class="services-list">
+                            <div class="service-item">
+                                <span>🏥</span>
+                                <span>المستشفيات والمراكز الطبية</span>
+                            </div>
+                            <div class="service-item">
+                                <span>👨‍⚕️</span>
+                                <span>العيادات الخاصة</span>
+                            </div>
+                            <div class="service-item">
+                                <span>💊</span>
+                                <span>الصيدليات</span>
+                            </div>
+                            <div class="service-item">
+                                <span>🔬</span>
+                                <span>معامل التحاليل</span>
+                            </div>
+                            <div class="service-item">
+                                <span>👓</span>
+                                <span>مراكز البصريات</span>
+                            </div>
+                            <div class="service-item">
+                                <span>🦷</span>
+                                <span>عيادات الأسنان</span>
+                            </div>
+                            <div class="service-item">
+                                <span>🥗</span>
+                                <span>مراكز التغذية</span>
+                            </div>
+                            <div class="service-item">
+                                <span>💆</span>
+                                <span>العلاج الطبيعي</span>
+                            </div>
+                        </div>
+                        <p style="margin-top: 15px; font-size: 0.95rem; opacity: 0.8;">
+                            <em>* الخصم يختلف حسب نوع الخدمة والمنشأة المتعاقدة</em>
+                        </p>
+                    </div>
+
+                    <div class="modal-section">
+                        <h3>📍 أماكن الاستخدام</h3>
+                        <p>
+                            تُقبل البطاقة في شبكة من المؤسسات الطبية المتعاقدة في <strong>الخرطوم، أم درمان، بحري، شندي</strong>، وعدد من المدن السودانية الأخرى.
+                        </p>
+                        <p style="margin-top: 10px;">
+                            🌍 <strong>تغطية واسعة:</strong> نعمل على التوسع المستمر لتغطية أماكن واسعة في ولايات السودان المختلفة. يتم تحديث القائمة باستمرار عبر صفحتنا الرسمية.
+                        </p>
+                    </div>
+
+                    <div class="modal-section">
+                        <h3>💎 مميزات إضافية</h3>
+                        <div class="services-list">
+                            <div class="service-item">
+                                <span>📞</span>
+                                <span>دعم فني 24/7 على الواتساب: 0123333660</span>
+                            </div>
+                            <div class="service-item">
+                                <span>💰</span>
+                                <span>سعر اشتراك رمزي (10,000 جنيه فقط)</span>
+                            </div>
+                            <div class="service-item">
+                                <span>🌍</span>
+                                <span>تغطية أماكن واسعة في ولايات السودان</span>
+                            </div>
+                            <div class="service-item">
+                                <span>⚡</span>
+                                <span>تفعيل فوري للبطاقة</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-section">
+                        <h3>⭐ قيمنا الأساسية</h3>
+                        <div class="values-grid">
+                            <div class="value-item">🤝 الموثوقية</div>
+                            <div class="value-item">✨ الجودة</div>
+                            <div class="value-item">🔍 الشفافية</div>
+                            <div class="value-item">❤️ خدمة المجتمع</div>
+                        </div>
+                    </div>
+
+                    <div class="highlight-box">
+                        <h4>🚀 رعاية بلس – رعاية أقرب ليك</h4>
+                        <p><strong>نخطط لتوسيع خدماتنا قريبًا لتشمل:</strong></p>
+                        <div class="future-plans">
+                            <div class="plan-item">
+                                <span style="font-size: 1.5rem;">📱</span>
+                                <span>تطبيق الجوال (Clinic App) للاستشارات الطبية أونلاين</span>
+                            </div>
+                            <div class="plan-item">
+                                <span style="font-size: 1.5rem;">📋</span>
+                                <span>الملف الطبي الإلكتروني الموحد</span>
+                            </div>
+                            <div class="plan-item">
+                                <span style="font-size: 1.5rem;">💻</span>
+                                <span>نظام إدارة إلكتروني متكامل للشركاء الطبيين</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="map-section">
+            <h2 class="map-title">اختر منطقتك لمعرفة المراكز المتعاقدة</h2>
+            <div class="map-container">
+                <div class="region-card" onclick="showRegion('khartoum')" id="card-khartoum">
+                    <span class="region-icon">🏥</span>
+                    <h3 class="region-name">الخرطوم</h3>
+                    <p class="region-count">7 مراكز طبية</p>
+                </div>
+                <div class="region-card" onclick="showRegion('omdurman')" id="card-omdurman">
+                    <span class="region-icon">🏥</span>
+                    <h3 class="region-name">أم درمان</h3>
+                    <p class="region-count">2 مركز طبي</p>
+                </div>
+                <div class="region-card" onclick="showRegion('bahri')" id="card-bahri">
+                    <span class="region-icon">🏥</span>
+                    <h3 class="region-name">بحري</h3>
+                    <p class="region-count">6 مراكز طبية</p>
+                </div>
+                <div class="region-card" onclick="showRegion('shendi')" id="card-shendi">
+                    <span class="region-icon">🏥</span>
+                    <h3 class="region-name">شندي</h3>
+                    <p class="region-count">5 مراكز طبية</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- تفاصيل الخرطوم -->
+        <div id="details-khartoum" class="details-section">
+            <div class="details-header">
+                <h2>🏥 المراكز المتعاقدة في الخرطوم والشقيلاب</h2>
+                <button class="close-btn" onclick="closeDetails()">إغلاق ✕</button>
+            </div>
+            <div class="facilities-grid">
+                <!-- مجمع الأطباء التخصصي -->
+                <div class="facility-card">
+                    <span class="facility-type">مجمع طبي</span>
+                    <h4 class="facility-name">مجمع الأطباء التخصصي</h4>
+                    <p class="facility-location">📍 الكلاكلة الوحدة – شارع أبو عواض</p>
+                    <div class="facility-discount">خصم 20%</div>
+                    <ul class="facility-services">
+                        <li>الاستشارات الطبية</li>
+                        <li>الخدمات الطبية</li>
+                        <li>مختبرات طبية</li>
+                    </ul>
+                </div>
+
+                <!-- عيادة د. علي عبدالسميع -->
+                <div class="facility-card">
+                    <span class="facility-type">عيادة</span>
+                    <h4 class="facility-name">عيادة د. علي عبدالسميع</h4>
+                    <p class="facility-location">📍 الكلاكلة الوحدة – شارع أبو عواض</p>
+                    <div class="facility-discount">خصم 20%</div>
+                    <ul class="facility-services">
+                        <li>جميع الخدمات الطبية</li>
+                    </ul>
+                </div>
+
+                <!-- مركز كشو الطبي -->
+                <div class="facility-card">
+                    <span class="facility-type">مركز طبي</span>
+                    <h4 class="facility-name">مركز كشو الطبي</h4>
+                    <p class="facility-location">📍 الكلاكلة أبو آدم – مربع 12</p>
+                    <div class="facility-discount">خصم 10%</div>
+                    <ul class="facility-services">
+                        <li>جميع الخدمات الطبية</li>
+                        <li>العمليات الجراحية</li>
+                        <li>معمل داخل المركز</li>
+                    </ul>
+                </div>
+
+                <!-- مركز كمير لطب الأسنان -->
+                <div class="facility-card">
+                    <span class="facility-type">مركز أسنان</span>
+                    <h4 class="facility-name">مركز كمير لطب الأسنان</h4>
+                    <p class="facility-location">📍 أبو آدم – شارع نوباتيا</p>
+                    <div class="facility-discount">خصم 20%</div>
+                    <ul class="facility-services">
+                        <li>تنظيف وتلميع</li>
+                        <li>الحشوات</li>
+                        <li>علاج العصب</li>
+                        <li>التركيبات</li>
+                        <li>الخلع</li>
+                    </ul>
+                </div>
+
+                <!-- مركز كمير للجلدية والتجميل -->
+                <div class="facility-card">
+                    <span class="facility-type">مركز تجميل</span>
+                    <h4 class="facility-name">مركز كمير للجلدية والتجميل</h4>
+                    <p class="facility-location">📍 أبو آدم – شارع نوباتيا</p>
+                    <div class="facility-discount">خصم 10%</div>
+                    <ul class="facility-services">
+                        <li>الليزر</li>
+                        <li>جلسات البشرة</li>
+                        <li>إزالة التصبغات</li>
+                        <li>علاج حب الشباب</li>
+                        <li>التقشير</li>
+                    </ul>
+                </div>
+
+                <!-- صيدلية صن فالي -->
+                <div class="facility-card">
+                    <span class="facility-type">صيدلية</span>
+                    <h4 class="facility-name">صيدلية صن فالي</h4>
+                    <p class="facility-location">📍 الكلاكلة الوحدة – شارع أبو عواض</p>
+                    <div class="facility-discount">خصم 10%</div>
+                    <ul class="facility-services">
+                        <li>جميع الأدوية</li>
+                    </ul>
+                </div>
+
+                <!-- مركز اليقين الطبي -->
+                <div class="facility-card">
+                    <span class="facility-type">مركز طبي</span>
+                    <h4 class="facility-name">مركز اليقين الطبي</h4>
+                    <p class="facility-location">📍 الشقيلاب – شارع مودة – عمارة الحاجة رقية الفكي</p>
+                    <div class="facility-discount">خصم 10%</div>
+                    <ul class="facility-services">
+                        <li>طبيب عمومي</li>
+                        <li>اختصاصي باطنية</li>
+                        <li>اختصاصي أطفال</li>
+                        <li>اختصاصي جلدية</li>
+                        <li>رسم القلب (ECG)</li>
+                        <li>معمل تحاليل شامل (CBC، ملاريا، تايفويد، وظائف، هرمونات)</li>
+                        <li>صيدلية داخلية متكاملة</li>
+                    </ul>
+                    <p class="facility-location" style="margin-top: 10px;">📞 0111627095</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- تفاصيل بحري -->
+        <div id="details-bahri" class="details-section">
+            <div class="details-header">
+                <h2>🏥 المراكز المتعاقدة في بحري</h2>
+                <button class="close-btn" onclick="closeDetails()">إغلاق ✕</button>
+            </div>
+            <div class="facilities-grid">
+                <!-- عيادة أساور الطبية -->
+                <div class="facility-card">
+                    <span class="facility-type">عيادة طبية</span>
+                    <h4 class="facility-name">عيادة أساور الطبية</h4>
+                    <p class="facility-location">📍 الدروشاب جنوب شرق تقاطع 13</p>
+                    <div class="facility-discount">خصم 20%</div>
+                    <ul class="facility-services">
+                        <li>طبيب عمومي</li>
+                        <li>معمل تحاليل</li>
+                        <li>موجات صوتية</li>
+                    </ul>
+                    <p class="facility-location" style="margin-top: 10px;">📞 0123191489</p>
+                </div>
+
+                <!-- مركز الندي الصحي الخاص -->
+                <div class="facility-card">
+                    <span class="facility-type">مركز صحي</span>
+                    <h4 class="facility-name">مركز الندي الصحي الخاص</h4>
+                    <p class="facility-location">📍 بحري شمال – الدروشاب محطة 16</p>
+                    <div class="facility-discount">خصم 20% طبيب | 10% معمل وصيدلية</div>
+                    <ul class="facility-services">
+                        <li>مقابلة الاختصاصي - باطنية (د. مدينة مختار الهادي)</li>
+                        <li>جميع الفحوصات</li>
+                        <li>رسم القلب</li>
+                        <li>التمريض مجاناً (دربات - فراشات - حقن)</li>
+                        <li>معمل وصيدلية</li>
+                    </ul>
+                    <p class="facility-location" style="margin-top: 10px;">📞 0911596068</p>
+                </div>
+
+                <!-- عيادة الماسة الطبية -->
+                <div class="facility-card">
+                    <span class="facility-type">عيادة طبية</span>
+                    <h4 class="facility-name">عيادة الماسة الطبية</h4>
+                    <p class="facility-location">📍 حلفاية الملوك – جنوب مدارس القلم – جوار صيدلية الأثير</p>
+                    <div class="facility-discount">خصم 20% طبيب | 10% فحوصات ومعمل وصيدلية</div>
+                    <ul class="facility-services">
+                        <li>طبيب عمومي</li>
+                        <li>أطفال</li>
+                        <li>نساء وتوليد</li>
+                        <li>معمل متكامل</li>
+                        <li>رسم قلب</li>
+                        <li>صيدلية</li>
+                    </ul>
+                    <p class="facility-location" style="margin-top: 10px;">📞 0916089907</p>
+                </div>
+
+                <!-- مركز هنا الطبي -->
+                <div class="facility-card">
+                    <span class="facility-type">مركز طبي</span>
+                    <h4 class="facility-name">مركز هنا الطبي</h4>
+                    <p class="facility-location">📍 حلفاية الملوك</p>
+                    <div class="facility-discount">خصم 10%</div>
+                    <ul class="facility-services">
+                        <li>جميع خدمات المختبر</li>
+                        <li>جميع الأدوية والمستلزمات من الصيدلية</li>
+                    </ul>
+                    <p class="facility-location" style="margin-top: 10px;">📞 0967759071</p>
+                </div>
+
+                <!-- مركز الجزيرة النموذجي -->
+                <div class="facility-card">
+                    <span class="facility-type">مركز طبي</span>
+                    <h4 class="facility-name">مركز الجزيرة النموذجي</h4>
+                    <p class="facility-location">📍 الكدرو شمال – شرق محطة العوض</p>
+                    <div class="facility-discount">خصم 20% طبي وأسنان | 10% أدوية</div>
+                    <ul class="facility-services">
+                        <li>جميع الخدمات الطبية</li>
+                        <li>جميع خدمات الأسنان</li>
+                        <li>صيدلية - جميع الأدوية</li>
+                    </ul>
+                    <p class="facility-location" style="margin-top: 10px;">📞 0966170309</p>
+                </div>
+
+                <!-- مجمع الغفران الطبي -->
+                <div class="facility-card">
+                    <span class="facility-type">مجمع طبي</span>
+                    <h4 class="facility-name">مجمع الغفران الطبي</h4>
+                    <p class="facility-location">📍 شارع المعونة – الحلفايا – جنوب محطة الكيلو</p>
+                    <div class="facility-discount">خصم 10%</div>
+                    <ul class="facility-services">
+                        <li>نساء وتوليد</li>
+                        <li>باطنية</li>
+                        <li>باطنية مخ وأعصاب</li>
+                        <li>جلدية</li>
+                        <li>أطفال</li>
+                        <li>مختبر - جميع التحاليل</li>
+                    </ul>
+                    <p class="facility-location" style="margin-top: 10px;">📞 0916370575</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- تفاصيل أم درمان -->
+        <div id="details-omdurman" class="details-section">
+            <div class="details-header">
+                <h2>🏥 المراكز المتعاقدة في أم در  ان</h2>
+                <button class="close-btn" onclick="closeDetails()">إغلاق ✕</button>
+            </div>
+            <div class="facilities-grid">
+                <!-- مجمع عيادات مقبولة التخصصي -->
+                <div class="facility-card">
+                    <span class="facility-type">مجمع طبي</span>
+                    <h4 class="facility-name">مجمع عيادات مقبولة التخصصي</h4>
+                    <p class="facility-location">📍 تقاطع الرومي</p>
+                    <div class="facility-discount">خصم 15%</div>
+                    <ul class="facility-services">
+                        <li>الخدمات الطبية</li>
+                    </ul>
+                </div>
+
+                <!-- مختبرات Test -->
+                <div class="facility-card">
+                    <span class="facility-type">مختبر</span>
+                    <h4 class="facility-name">مختبرات Test</h4>
+                    <p class="facility-location">📍 أمدرمان / الشهداء / أمبدة / شرق النيل / الحاج يوسف</p>
+                    <div class="facility-discount">خصم 10%</div>
+                    <ul class="facility-services">
+                        <li>جميع التحاليل الطبية</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- تفاصيل شندي -->
+        <div id="details-shendi" class="details-section">
+            <div class="details-header">
+                <h2>🏥 المراكز المتعاقدة في شندي</h2>
+                <button class="close-btn" onclick="closeDetails()">إغلاق ✕</button>
+            </div>
+            <div class="facilities-grid">
+                <!-- مجمع الأفندي الطبي -->
+                <div class="facility-card">
+                    <span class="facility-type">مجمع طبي</span>
+                    <h4 class="facility-name">مجمع الأفندي الطبي</h4>
+                    <p class="facility-location">📍 غرب المسجد الكبير</p>
+                    <div class="facility-discount">خصم 20%</div>
+                    <ul class="facility-services">
+                        <li>الخدمات الطبية</li>
+                    </ul>
+                </div>
+
+                <!-- معمل الخبير الطبي -->
+                <div class="facility-card">
+                    <span class="facility-type">مختبر</span>
+                    <h4 class="facility-name">معمل الخبير الطبي</h4>
+                    <p class="facility-location">📍 شرق قسم القلب</p>
+                    <div class="facility-discount">خصم 30%</div>
+                    <ul class="facility-services">
+                        <li>التحاليل الطبية</li>
+                    </ul>
+                </div>
+
+                <!-- صيدلية المشكاة -->
+                <div class="facility-card">
+                    <span class="facility-type">صيدلية</span>
+                    <h4 class="facility-name">صيدلية المشكاة</h4>
+                    <p class="facility-location">📍 السوق</p>
+                    <div class="facility-discount">خصم 10%</div>
+                    <ul class="facility-services">
+                        <li>الأدوية</li>
+                    </ul>
+                </div>
+
+                <!-- صيدلية ابن حيان -->
+                <div class="facility-card">
+                    <span class="facility-type">صيدلية</span>
+                    <h4 class="facility-name">صيدلية ابن حيان</h4>
+                    <p class="facility-location">📍 السوق</p>
+                    <div class="facility-discount">خصم 5%</div>
+                    <ul class="facility-services">
+                        <li>الأدو  ة</li>
+                    </ul>
+                </div>
+
+                <!-- بصريات نور العين -->
+                <div class="facility-card">
+                    <span class="facility-type">بصريات</span>
+                    <h4 class="facility-name">بصريات نور العين</h4>
+                    <p class="facility-location">📍 السوق</p>
+                    <div class="facility-discount">خصم 15%</div>
+                    <ul class="facility-services">
+                        <li>خدمات النظر</li>
+                        <li>فحص النظر</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم التسجيل -->
+        <div class="registration-section">
+            <h3>🎯 سجل معنا الآن</h3>
+            <div class="registration-cards">
+                <!-- للأفراد -->
+                <div class="registration-card">
+                    <span class="card-icon">👤</span>
+                    <h4>للمشتركين والأفراد</h4>
+                    <p>البطاقة متاحة الآن بسعر رمزي لفترة محدودة! وبتوفر عليك مبالغ كبيرة في علاجك وعلاج أسرتك.</p>
+                    <div class="price-tag">
+                        <span class="new-price">10,000 جنيه فقط!</span>
+                        <small style="display: block; margin-top: 5px; font-size: 0.85rem;">عرض لفترة محدودة</small>
+                    </div>
+                    <ul class="features-list">
+                        <li>خصومات من 5% إلى 40%</li>
+                        <li>20+ مركز طبي في 4 مناطق</li>
+                        <li>تغطية واسعة في ولايات السودان</li>
+                        <li>صالحة لجميع أفراد الأسرة</li>
+                        <li>تفعيل فوري</li>
+                        <li>دعم فني 24/7 على الواتساب</li>
+                    </ul>
+                    <a href="https://forms.gle/fYsnhzTgg4YP2ocSA" class="registration-btn" target="_blank">
+                        📝 طلب البطاقة الآن
+                    </a>
+                </div>
+
+                <!-- للمؤسسات -->
+                <div class="registration-card">
+                    <span class="card-icon">🏥</span>
+                    <h4>للمؤسسات الطبية</h4>
+                    <p>انضمامك معنا كشريك بيعزز انتشارك ويزيد عدد عملائك.</p>
+                    <ul class="features-list">
+                        <li>ترويج مجاني</li>
+                        <li>ظهور في حملاتنا الدعائية</li>
+                        <li>ربط مباشر مع المرضى</li>
+                        <li>نظام إلكتروني متطور</li>
+                        <li>زيادة قاعدة العملاء</li>
+                        <li>مسؤولية مجتمعية</li>
+                    </ul>
+                    <a href="https://forms.gle/YRD6vmNgewk7wD4L6" class="registration-btn" target="_blank">
+                        🤝 نموذج التعاقد
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم التواصل -->
+        <div class="contact-section">
+            <h3>تواصل معنا</h3>
+            <p style="font-size: 1.2rem; margin: 15px 0;">📞 دعم فني 24/7 - للاستفسار أو التسجيل</p>
+            <div class="contact-buttons">
+                <a href="https://wa.me/249123333660" class="contact-btn" target="_blank">
+                    <span>📱</span>
+                    <span>واتساب: 0123333660</span>
+                </a>
+                <a href="https://www.facebook.com/profile.php?id=61569586172732" class="contact-btn" target="_blank">
+                    <span>👍</span>
+                    <span>تابعنا على فيسبوك</span>
+                </a>
+            </div>
+            <p style="font-size: 1rem; margin-top: 20px; opacity: 0.95;">
+                ⏰ متاحون للرد على استفساراتك على مدار الساعة
+            </p>
+        </div>
+
+        <!-- قسم الشركة -->
+        <div class="company-section">
+            <img src="https://pfst.cf2.poecdn.net/base/image/1fff5befacbc2ef6049a7a329cf53be50fd932f14a6eeec0209830904393a357?w=1036&h=1080" alt="شعار كيور لينك" class="company-logo">
+
+            <div class="company-info">
+                <h3>كيور لينك للتقنية المتطورة</h3>
+                <p>
+                    <strong>Cure Link Advanced Technology Limited</strong><br>
+                    شركة رائدة في مجال التقنية الطبية والحلول الصحية الرقمية في السودان
+                </p>
+
+                <a href="https://curelink.online" class="company-website" target="_blank">
+                    🌐 زيارة الموقع الإلكتروني
+                </a>
+
+                <div class="divider"></div>
+
+                <h3 style="margin-top: 30px; margin-bottom: 25px;">منتجاتنا</h3>
+
+                <div class="products-section">
+                    <div class="product-card">
+                        <div class="product-icon">💳</div>
+                        <h4>رعاية بلس</h4>
+                        <p>بطاقة الخصومات الطبية الأولى في السودان - خصومات من 5% إلى 40% في 20+ مركز طبي</p>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-icon">📱</div>
+                        <h4>تطبيق عيادتك</h4>
+                        <p>منصة الاستشارات الطبية الإلكترونية - استشر طبيبك من منزلك بكل سهولة وأمان</p>
+                        <a href="https://www.facebook.com/profile.php?id=61583949146623&locale=ar_AR" target="_blank" style="display: inline-block; margin-top: 15px; color: var(--primary); font-weight: 700; text-decoration: none; transition: all 0.3s ease;">
+                            👍 تابعنا على فيسبوك
+                        </a>
+                    </div>
+
+                    <div class="product-card" style="grid-column: 1 / -1; background: linear-gradient(135deg, rgba(45, 159, 126, 0.08) 0%, rgba(95, 184, 148, 0.08) 100%); border-top: 4px solid var(--accent);">
+                        <div class="product-icon" style="width: 100px; height: 100px; font-size: 3rem;">📋</div>
+                        <h4 style="font-size: 1.8rem; margin-bottom: 15px;">الملف الطبي الموحد</h4>
+                        <p style="font-size: 1.15rem; max-width: 700px; margin: 0 auto;">
+                            <strong>مشروعنا الكبير لخدمة السودان</strong><br>
+                            نظام إلكتروني متكامل لحفظ السجلات الطبية وربط جميع المرافق الصحية - ملف طبي موحد لكل مواطن يسهل الوصول للمعلومات الطبية في أي وقت ومكان
+                        </p>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-icon">💊</div>
+                        <h4>نظام إدارة الصيدليات</h4>
+                        <p>حلول ذكية لإدارة المخزون والمبيعات والفواتير - مربوط مع تطبيق الموبايل لخدمة أفضل</p>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-icon">🔬</div>
+                        <h4>نظام إدارة المختبرات</h4>
+                        <p>إدارة م  كاملة للفحوصات والنتائج والتقارير - مع إمكانية الوصول الإلكتروني للمرضى</p>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-icon">🏥</div>
+                        <h4>نظام إدارة المؤسسات الطبية</h4>
+                        <p>حل شامل للعيادات والمراكز الطبية - من الحجز إلى الفواتير مع ربط كامل بتطبيق الموبايل</p>
+                    </div>
+                </div>
+
+                <p style="margin-top: 40px; font-size: 0.95rem; opacity: 0.8;">
+                    جميع الحقوق محفوظة © 2025 - كيور لينك للتقنية المتطورة
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentRegion = null;
+
+        function showRegion(region) {
+            // إخفاء جميع التفاصيل
+            const allDetails = document.querySelectorAll('.details-section');
+            allDetails.forEach(detail => {
+                detail.classList.remove('show');
+            });
+
+            // إزالة التنشيط من جميع البطاقات
+            const allCards = document.querySelectorAll('.region-card');
+            allCards.forEach(card => {
+                card.classList.remove('active');
+            });
+
+            // إظهار التفاصيل المطلوبة
+            const detailSection = document.getElementById(`details-${region}`);
+            const card = document.getElementById(`card-${region}`);
+
+            if (currentRegion === region) {
+                // إذا تم النقر على نفس المنطقة، إخفاء التفاصيل
+                currentRegion = null;
+            } else {
+                detailSection.classList.add('show');
+                card.classList.add('active');
+                currentRegion = region;
+
+                // التمرير إلى قسم التفاصيل
+                setTimeout(() => {
+                    detailSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 100);
+            }
+        }
+
+        function closeDetails() {
+            const allDetails = document.querySelectorAll('.details-section');
+            allDetails.forEach(detail => {
+                detail.classList.remove('show');
+            });
+
+            const allCards = document.querySelectorAll('.region-card');
+            allCards.forEach(card => {
+                card.classList.remove('active');
+            });
+
+            currentRegion = null;
+
+            // التمرير إلى قسم الخريطة
+            document.querySelector('.map-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function openCardInfoModal() {
+            document.getElementById('cardInfoModal').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCardInfoModal() {
+            document.getElementById('cardInfoModal').classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        function closeModalOnBackdrop(event, modalId) {
+            if (event.target.id === modalId) {
+                closeCardInfoModal();
+            }
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const themeToggle = document.querySelector('.theme-toggle');
+
+            body.classList.toggle('dark');
+
+            if (body.classList.contains('dark')) {
+                themeToggle.textContent = '☀️';
+            } else {
+                themeToggle.textContent = '🌙';
+            }
+        }
+
+        // دعم الوضع الداكن التلقائي
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.body.classList.add('dark');
+            document.querySelector('.theme-toggle').textContent = '☀️';
+        }
+
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (event.matches) {
+                document.body.classList.add('dark');
+                document.querySelector('.theme-toggle').textContent = '☀️';
+            } else {
+                document.body.classList.remove('dark');
+                document.querySelector('.theme-toggle').textContent = '🌙';
+            }
+        });
+    </script>
+</body>
+</html>
